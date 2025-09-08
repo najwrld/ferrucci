@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ferrucci</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 400vh;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      background-color: #111;
+      overflow-x: hidden;
+    }
+
+    /* Full-screen background */
+    #bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: url('bg.jpg') center/cover no-repeat;
+      z-index: 0;
+      filter: brightness(0.4);
+    }
+
+    /* Floating image container */
+    #floating {
+      position: absolute;
+      top: 1%;
+      left: 1%;
+      right: 1%;
+      bottom: 1%;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+      z-index: 1;
+      will-change: transform;
+    }
+
+    #floating img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transform-origin: center center;
+      transition: transform 0.1s linear;
+    }
+
+    /* FERRUCCI logo */
+    #ferrucci {
+      position: fixed;
+      top: 45%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      transition: top 0.5s ease, transform 0.5s ease, width 0.5s ease;
+      width: 680px;
+      max-width: 80%;
+    }
+
+    #ferrucci.top {
+      top: 5%;
+      transform: translateX(-50%);
+      width: 250px;
+    }
+
+    /* Shop Now button - blocky style, same transition as logo */
+    #shop-now {
+      position: fixed;
+      top: calc(45% + 180px); /* initially below logo */
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #fff;
+      color: #000;
+      padding: 14px 40px;
+      font-size: 1.1rem;
+      font-family: 'Courier New', Courier, monospace;
+      font-weight: bold;
+      border: 2px solid #fff;
+      border-radius: 0;
+      cursor: pointer;
+      z-index: 2;
+      transition: top 0.5s ease, transform 0.5s ease, width 0.5s ease;
+    }
+
+    /* New top value for button when scrolling: moves smoothly to near bottom */
+    #shop-now.bottom {
+      top: 90%; /* near bottom using top instead of bottom for smooth transition */
+      transform: translate(-50%, -50%);
+      width: 200px;
+    }
+
+    #shop-now:hover {
+      background: #000;
+      color: #fff;
+      border-color: #000;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="bg"></div>
+
+  <div id="floating">
+    <img id="floating-img" src="rg.jpg" alt="Floating Product">
+  </div>
+
+  <!-- FERRUCCI logo -->
+  <img id="ferrucci" src="logo.svg" alt="FERRUCCI Logo">
+
+  <!-- Shop Now button -->
+  <button id="shop-now">SHOP NOW</button>
+
+  <script>
+    const ferrucci = document.getElementById('ferrucci');
+    const shopNow = document.getElementById('shop-now');
+    const floating = document.getElementById('floating');
+    const floatingImg = document.getElementById('floating-img');
+    const scrollThreshold = 100;
+
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+
+      // Floating container moves up
+      floating.style.transform = `translateY(${scrollY / 20}px)`;
+
+      // Only the image inside unzooms
+      const scale = Math.max(1, 1.2 - scrollY / 1000);
+      floatingImg.style.transform = `scale(${scale})`;
+
+      // Logo moves to top
+      if(scrollY > scrollThreshold){
+        ferrucci.classList.add('top');
+        shopNow.classList.add('bottom'); // button moves down smoothly
+      } else {
+        ferrucci.classList.remove('top');
+        shopNow.classList.remove('bottom');
+      }
+    });
+  </script>
+
+</body>
+</html>
+
+
